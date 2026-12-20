@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>شعلان للأنظمة الأمنية والدش والشبكات المركزية</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. الشريط العلوي -->
+  <header>
+    <div class="container nav-wrapper">
+      <div class="logo" style="cursor: pointer;" onclick="showHomeView()">
+        <h1>شعلان للأنظمة الأمنية</h1>
+        <span>والدش والشبكات المركزية | Shaalan Security Systems</span>
+      </div>
+      <div class="nav-controls">
+        <button type="button" class="btn-control" onclick="showHomeView()">🏠 الرئيسية</button>
+        <button type="button" class="btn-control" onclick="toggleTheme()">🌓 الوضع</button>
+        <button type="button" class="btn-control" onclick="toggleLanguage()">🌐 EN / عربي</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. الواجهة الرئيسية -->
+  <div id="homeView">
+    <section class="hero">
+      <div class="container">
+        <h2>شعلان للأنظمة الأمنية والدش والشبكات المركزية</h2>
+        <p>لتوريد وتركيب وصيانة كاميرات المراقبة والأنظمة الأمنية والدش والشبكات المركزية بأحدث التقنيات وأعلى معايير الجودة.</p>
+        <a href="#products" class="btn-primary" style="padding: 12px 30px; display: inline-block;">تصفح المنتجات والأقسام</a>
+      </div>
+    </section>
+
+    <section id="products" class="container categories-section">
+      <h2 id="sectionHeading">أقسام المنتجات والخدمات</h2>
+
+      <div class="search-wrapper">
+        <input type="text" id="searchInput" class="search-input" oninput="handleSearch()" placeholder="🔍 ابحث عن كاميرا، جهاز إنذار، سويتش، إنتركم...">
+      </div>
+
+      <div class="category-tabs">
+        <button type="button" class="cat-btn active" onclick="filterCategory('all', this)">الكل</button>
+        <button type="button" class="cat-btn" onclick="filterCategory('cameras', this)">كاميرات مراقبة</button>
+        <button type="button" class="cat-btn" onclick="filterCategory('alarms', this)">أجهزة إنذار</button>
+        <button type="button" class="cat-btn" onclick="filterCategory('satellite', this)">دش مركزي</button>
+        <button type="button" class="cat-btn" onclick="filterCategory('networks', this)">شبكات مركزية</button>
+        <button type="button" class="cat-btn" onclick="filterCategory('intercom', this)">إنتركم</button>
+        <button type="button" class="cat-btn" onclick="filterCategory('pbx', this)">سنترالات</button>
+        <button type="button" class="cat-btn" onclick="filterCategory('attendance', this)">أجهزة حضور وانصراف</button>
+      </div>
+
+      <div id="productsGrid" class="products-grid"></div>
+    </section>
+
+    <section class="container portfolio-section">
+      <h2 id="portfolioHeading">من سابقة أعمالنا على أرض الواقع</h2>
+      <p id="portfolioSub" class="section-subtitle">نماذج من تنفيذ وتركيب أنظمة المراقبة والشبكات والدش المركزي بأيدي مهندسينا</p>
+      <div id="portfolioGrid" class="portfolio-grid"></div>
+    </section>
+
+    <section class="container reviews-section">
+      <h2 id="reviewsHeading">آراء عملائنا</h2>
+      <div id="reviewsGrid" class="reviews-grid"></div>
+    </section>
+  </div>
+
+  <!-- 3. واجهة تفاصيل المنتج -->
+  <div id="detailsView" class="container" style="display: none; padding-top: 30px;">
+    <button type="button" class="btn-outline" onclick="showHomeView()" style="margin-bottom: 15px; padding: 8px 20px;">🔙 العودة للمنتجات</button>
+    <div id="productDetailsContainer"></div>
+  </div>
+
+  <!-- 4. التذييل -->
+  <!-- =========================================================
+       4. التذييل الاحترافي والخريطة (Footer & Location)
+       ========================================================= -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        
+        <!-- العمود الأول: إدارة المهندسين -->
+        <div class="footer-col">
+          <h4>👨‍💻 إدارة المهندسين</h4>
+          <ul class="footer-list">
+            <li>المهندس / أحمد إبراهيم شعلان</li>
+            <li>المهندس / حسام ثابت</li>
+            <li>المهندس / إبراهيم إبراهيم شعلان</li>
+          </ul>
+        </div>
+
+        <!-- العمود الثاني: العنوان واللوكيشن -->
+        <div class="footer-col">
+          <h4>📍 العنوان والموقع</h4>
+          <p class="footer-address">كفر الشيخ - مطوبس - بجوار صيدلية الدكتور جمال بدوي</p>
+          
+          <!-- خريطة جوجل مدمجة -->
+          <div class="map-box">
+           <!-- بطاقة الخريطة التفاعلية القابلة للضغط -->
+            <a href="https://maps.app.goo.gl/dD4mqusCAr4xxcpo8" target="_blank" class="map-card">
+              <div class="map-grid-bg"></div>
+              <div class="map-pin">📍</div>
+              <div class="map-info">
+               <strong>موقعنا على الخريطة</strong>
+               <span>اضغط لفتح الاتجاهات عبر Google Maps ↗️</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- العمود الثالث: تواصل معنا -->
+        <div class="footer-col">
+          <h4>📞 تواصل معنا مباشرة</h4>
+          <div class="contact-links">
+            <a href="tel:01004198122" class="contact-item">📱 اتصال / واتساب: 01004198122</a>
+            <a href="tel:01004203241" class="contact-item">☎️ اتصال مباشر: 01004203241</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- شريط حقوق الملكية السفلي -->
+      <div class="footer-bottom">
+        <p>© 2026 شعلان للأنظمة الأمنية والدش والشبكات المركزية - جميع الحقوق محفوظة</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 5. زر الواتساب العائم -->
+  <a id="floatingWhatsapp" href="#" target="_blank" class="whatsapp-float">
+    <span id="floatWaText">💬 تواصل واتساب</span>
+  </a>
+
+  <!-- ربط ملف الجافاسكربت الخارجي -->
+  <script src="app.js"></script>
+</body>
+</html>
